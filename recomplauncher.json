@@ -6,7 +6,8 @@
     {
       "id": "game",
       "label": "Your Pokémon Scarlet or Violet base game (.nsp, .xci, .nsz or .xcz)",
-      "formats": [{"type": "file", "extensions": ["nsp", "xci", "nsz", "xcz"], "requires": ["update", "prod", "firmware"]}]
+      "formats": [{"type": "file", "extensions": ["nsp", "xci", "nsz", "xcz"], "requires": ["update", "prod", "firmware"]}],
+      "check": {"ids": ["0100A3D008C5C000", "01008F6008C5E000"]}
     },
     {
       "id": "update",

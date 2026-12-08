@@ -10,7 +10,7 @@ players at once, each on their own save and at their own pace.
 [![Follow @Tukidev on X for updates](https://img.shields.io/badge/updates-%40Tukidev-000000?style=for-the-badge&logo=x)](https://x.com/Tukidev)
 [![Download Tera-Setup-Windows-x64.zip](https://img.shields.io/github/v/release/tukidev-lgtm/Tera-recomp?style=for-the-badge&label=download)](https://github.com/tukidev-lgtm/Tera-recomp/releases/latest/download/Tera-Setup-Windows-x64.zip)
 [![Verified developer on RecompStore](https://recompstore.com/assets/press/verified-dark.svg)](https://recompstore.com/dev/tukidev-lgtm)
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://recomplauncher.com/game/tera-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 By [Tukidev](https://x.com/Tukidev): follow for progress updates · [Download](https://github.com/tukidev-lgtm/Tera-recomp/releases/latest/download/Tera-Setup-Windows-x64.zip) · [Report a bug](https://github.com/tukidev-lgtm/Tera-recomp/issues/new)
 
@@ -21,9 +21,11 @@ By [Tukidev](https://x.com/Tukidev): follow for progress updates · [Download](h
 
 The download holds the setup and its tools only. The setup builds the game on your PC from your own files, once.
 
-With [RecompLauncher](https://recomplauncher.com): add Tera Recomp, point it to one folder holding your base game,
-the 4.0.0 update, `prod.keys`, the firmware folder and optionally the DLC, and it builds and starts the game for you
-(`recomplauncher.json` describes the setup, the settings and the saves). Or set it up yourself:
+With [RecompLauncher](https://recomplauncher.com): add Tera Recomp, choose your base game, the 4.0.0 update,
+`prod.keys`, the firmware folder and optionally the DLC, and it builds and starts the game for you
+(`recomplauncher.json` describes the setup, the settings and the saves). After an update it rebuilds the game from
+what the first setup kept, and asks for your files again only when a release has to extract them again. Or set it up
+yourself:
 
 ### What you need
 

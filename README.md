@@ -23,8 +23,8 @@ The download holds the setup and its tools only. The setup builds the game on yo
 
 With [RecompLauncher](https://recomplauncher.com): add Tera Recomp, choose your base game, the 4.0.0 update,
 `prod.keys`, the firmware folder and optionally the DLC, and it builds and starts the game for you
-(`recomplauncher.json` describes the setup, the settings and the saves). After an update it rebuilds the game from
-what the first setup kept, and asks for your files again only when a release has to extract them again. Or set it up
+(`recomplauncher.json` describes the setup, the settings and the saves). After an update it doesn't ask for the
+game again, but the update, `prod.keys` and the firmware folder must still be where you picked them. Or set it up
 yourself:
 
 ### What you need

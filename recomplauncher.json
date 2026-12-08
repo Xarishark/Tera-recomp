@@ -2,17 +2,48 @@
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
   "name": "Tera Recomp",
-  "game": {
-    "kind": "folder",
-    "label": "A folder with your Pokémon Scarlet base game (NSP/XCI/NSZ/XCZ), the 4.0.0 update, your prod.keys and your Switch firmware folder"
-  },
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Pokémon Scarlet or Violet base game (.nsp, .xci, .nsz or .xcz)",
+      "formats": [{"type": "file", "extensions": ["nsp", "xci", "nsz", "xcz"], "requires": ["update", "prod", "firmware"]}]
+    },
+    {
+      "id": "update",
+      "label": "The 4.0.0 update of the same game (.nsp or .nsz)",
+      "role": "update",
+      "formats": [{"type": "file", "extensions": ["nsp", "nsz"]}]
+    },
+    {
+      "id": "dlc",
+      "label": "The DLC, The Hidden Treasure of Area Zero (.nsp)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{"type": "file", "extensions": ["nsp"]}]
+    },
+    {
+      "id": "prod",
+      "label": "Your Switch's prod.keys",
+      "role": "key",
+      "formats": [{"type": "file", "extensions": ["keys"]}]
+    },
+    {
+      "id": "firmware",
+      "label": "Your Switch's firmware folder",
+      "help": "Contents/registered, full of .nca files, from your Switch or an emulator's firmware install. The game draws its text with the fonts in it.",
+      "role": "other",
+      "formats": [{"type": "folder"}]
+    }
+  ],
   "prepare": {
     "label": "Building Pokémon Scarlet from your files",
     "program": ["python/python.exe", "python/bin/python3"],
-    "args": ["-m", "installer", "--game", "{game}", "--dest", "{install}/game", "--lang", "auto", "--progress-lines",
-             "--no-shortcut"],
+    "args": ["-m", "installer", "--base={input:game}", "--update={input:update}", "--dlc={input:dlc}",
+             "--keys={input:prod}", "--firmware={input:firmware}", "--dest", "{install}/game", "--lang", "auto",
+             "--progress-lines", "--no-shortcut"],
     "env": {"PYTHONDONTWRITEBYTECODE": "1"},
-    "timeout": 3600
+    "done": ["{install}/game/build-cache/rebuild.txt"],
+    "keeps_copy": true
   },
   "start": {
     "program": ["game/totk.exe", "game/totk"]
@@ -85,7 +116,8 @@
   "folders": {
     "saves": [{"path": "{install}/game/profile"}],
     "logs": [{"path": "{install}/game/logs"}],
-    "game": [{"path": "{install}/game"}]
+    "game": [{"path": "{install}/game"}],
+    "mods": [{"path": "{install}/game/mods"}]
   },
   "saves": ["{install}/game/profile"],
   "looks": {
@@ -93,6 +125,7 @@
   },
   "actions": [
     {"id": "open_saves", "label": "Open saves folder", "open": "saves"},
+    {"id": "mods", "label": "Open Mods Folder", "open": "mods"},
     {"id": "open_logs", "label": "Open logs folder", "help": "Attach logs/totk.log when you report a problem.", "open": "logs"},
     {"id": "clear_shaders", "label": "Clear shader cache", "help": "The game translates its shaders again as it meets them.", "clear": "game/shader-cache"}
   ]
